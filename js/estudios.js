@@ -62,7 +62,7 @@ const NODULOS_MAMA = [
   { t: 'Sin evidencia de nódulos sólidos.' },
   { t: 'Sin evidencia de nódulos líquidos.' },
   { t: 'Se advierten aisladas imágenes quísticas, la dominante se ubica en H… y mide … mm.' },
-  { t: 'En H… se advierte nódulo sólido, oval, de márgenes circunscritos e hipoecoico, cuyo eje mayor es paralelo al plano cutáneo y mide … x … x … mm.' }
+  { t: 'En H… se advierte nódulo sólido, oval, de márgenes circunscriptos e hipoecoico, cuyo eje mayor es paralelo al plano cutáneo y mide … x … x … mm.' }
 ];
 ESTUDIOS.ecoMamaria = {
   nombre: 'Ecografía mamaria', hoja: 'eco',
@@ -91,8 +91,8 @@ ESTUDIOS.ecoTransvaginal = {
   secciones: [
     { tipo: 'estudio', id: 'estudio', opciones: [{ t: 'ECOGRAFÍA TRANSVAGINAL' }, { t: 'ECOGRAFÍA GINECOLÓGICA TRANSABDOMINAL' }] },
     { tipo: 'unica', id: 'utero', compacta: true, opciones: [
-        { t: 'Útero en {AVF|RVF|posición intermedia}, de forma y tamaño conservados, de ecoestructura {homogénea|heterogénea} difusa.' },
-        { t: 'Útero en {AVF|RVF|posición intermedia}, de forma globulosa, tamaño aumentado y ecoestructura heterogénea difusa.' },
+        { t: 'Útero en {AVF|RVF|posición intermedia}, de forma y tamaño conservados, de ecoestructura {homogénea|heterogénea difusa|heterogénea}.' },
+        { t: 'Útero en {AVF|RVF|posición intermedia}, de forma globulosa, tamaño aumentado y ecoestructura heterogénea.' },
         { t: 'Útero en {AVF|RVF|posición intermedia}, {arcuato|bicorne}, de tamaño conservado y ecoestructura {homogénea|heterogénea difusa|heterogénea}.' } ] },
     { tipo: 'unica', id: 'histerectomia', compacta: true, opciones: [
         { t: 'Antecedente de histerectomía. Muñón cervical sin imágenes destacables.' },
@@ -100,7 +100,7 @@ ESTUDIOS.ecoTransvaginal = {
     { tipo: 'multiple', id: 'mioma', compacta: true, opciones: [
         { t: 'Se advierte núcleo miomatoso {intramural|subseroso|submucoso|transmural} {anterior|posterior|lateral derecho|lateral izquierdo} que mide … mm de diámetro.' } ] },
     { tipo: 'multiple', id: 'medidas', compacta: true, opciones: [
-        { t: 'Útero mide: … mm DL (hasta OCE) x … mm DAP x … mm DT.' } ] },
+        { t: 'Útero mide … mm DL (hasta OCE) x … mm DAP x … mm DT.' } ] },
     { tipo: 'unica', id: 'endometrio', compacta: true, opciones: [
         { t: 'Endometrio lineal, ecogénico y homogéneo que mide … mm de espesor a nivel fúndico.' },
         { t: 'Endometrio ecogénico y homogéneo, mide … mm de espesor a nivel fúndico.' } ] },
