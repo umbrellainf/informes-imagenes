@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14365d">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Informes</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/acceso.js"></script>
+<script>if (ACCESO.sesionOk()) location.replace('centros.html');</script>
+</head>
+<body class="portada">
+<main class="home acceso">
+  <h1>Informes</h1>
+  <form id="f" autocomplete="off" novalidate>
+    <label for="clave">Clave de acceso</label>
+    <div class="clave">
+      <input id="clave" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="err">
+      <button type="button" id="ver" aria-label="Mostrar u ocultar la clave">Ver</button>
+    </div>
+    <label class="recordar"><input type="checkbox" id="rec"> Mantener sesión en este dispositivo (30 días)</label>
+    <button class="btn principal" id="ok" type="submit">Ingresar</button>
+    <p id="err" class="error" role="alert"></p>
+  </form>
+</main>
+<script>
+  const f = document.getElementById('f'), c = document.getElementById('clave'), err = document.getElementById('err'), ok = document.getElementById('ok');
+  document.getElementById('ver').addEventListener('click', () => { c.type = c.type === 'password' ? 'text' : 'password'; c.focus(); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = ''; if (!c.value) { err.textContent = 'Escribí la clave.'; return; }
+    ok.disabled = true; ok.textContent = 'Verificando…';
+    let bien = false; try { bien = await ACCESO.verificar(c.value, document.getElementById('rec').checked); } catch (x) { err.textContent = 'Este navegador no permite verificar la clave. Abrí la página con https.'; }
+    if (bien) location.replace('centros.html');
+    else { if (!err.textContent) err.textContent = 'Clave incorrecta.'; c.select(); ok.disabled = false; ok.textContent = 'Ingresar'; }
+  });
+</script>
+</body>
+</html>

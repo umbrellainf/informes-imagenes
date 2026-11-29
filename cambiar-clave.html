@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<title>Cambiar clave</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/acceso.js"></script></head>
+<body class="portada"><main class="home acceso" style="text-align:left">
+<h1 style="text-align:center">Cambiar la clave</h1>
+<p>1) Escribí la clave nueva (conviene una frase larga, de 12 o más caracteres). 2) Copiá la línea que aparece. 3) En GitHub abrí <b>js/acceso.js</b>, tocá el lápiz, reemplazá la línea que empieza con <code>const CFG</code> y confirmá.</p>
+<form id="f"><label for="n">Clave nueva</label><div class="clave"><input id="n" type="text" autocomplete="off" spellcheck="false"></div>
+<button class="btn principal" type="submit" style="width:100%;margin-top:12px">Generar línea</button></form>
+<textarea id="out" readonly rows="4" style="width:100%;margin-top:14px;font:13px/1.4 monospace;padding:8px;border-radius:8px;border:1.5px solid #d9d1ca;display:none"></textarea>
+<button class="btn claro" id="cp" type="button" style="display:none;margin-top:8px">Copiar línea</button>
+<p class="pie-home">La clave no se guarda en ningún lado: solo se genera su huella. Una vez cambiada, podés borrar este archivo.</p></main>
+<script>
+document.getElementById('f').addEventListener('submit', async e => { e.preventDefault(); const v = document.getElementById('n').value; if (v.length < 8) { alert('Usá al menos 8 caracteres.'); return; }
+ const salt = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''); const it = 200000; const h = await ACCESO.derivar(v, salt, it);
+ const o = document.getElementById('out'); o.style.display = 'block'; o.value = "  const CFG = { salt: '" + salt + "', iter: " + it + ", hash: '" + h + "' };"; document.getElementById('cp').style.display = 'inline-block'; });
+document.getElementById('cp').addEventListener('click', () => { const o = document.getElementById('out'); o.select(); navigator.clipboard && navigator.clipboard.writeText(o.value); });
+</script></body></html>
