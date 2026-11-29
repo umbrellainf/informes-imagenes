@@ -8,7 +8,7 @@
    Opciones del centro:
      soloTexto: true        la descarga lleva solo el texto (sin logo, sin sello, sin pie)
      nombreEditable: true   el nombre del centro se escribe dentro de la planilla (centro "OTRO")
-   Tipografía, plantilla Word y datos de la profesional se heredan de js/base.js.
+   Tipografía y plantilla Word se heredan de js/base.js.
    El sello NO se configura acá: se carga una vez en cada dispositivo y sirve para todos los centros.
 
    TIPOS DE SECCIÓN (se muestran en el orden en que se escriben):
@@ -26,6 +26,5 @@ definirCentro({
   id: 'nuevo',                                   // <<< igual que el nombre del archivo
   nombre: 'NUEVO CENTRO',                        // <<< como se usa en el nombre del archivo descargado
   logo: { src: 'assets/nuevo/logo.png' },        // <<< ruta del logo
-  // profesional: ['Dra. ...', '...', '...'],    // solo si el pie de firma es distinto al de base.js
   // estudios: ['mamografia', 'ecoMamaria', 'ecoTransvaginal'],   // opcional
 });

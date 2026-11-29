@@ -33,8 +33,6 @@
       zip.file('word/footer1.xml', ft.slice(0, ft.indexOf('<w:p ')) + '<w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p></w:ftr>');
     } else {
     if (im.firma) { zip.file(cfg.firma.media, await bytes(im.firma)); if (cfg.firma.recorte) ft = ft.replace(cfg.firma.recorte, '<a:srcRect b="0" l="0" r="0" t="0"/>'); ftCambio = true; }
-    const defs = ['Dra. Gil María Laura', 'Médica especialista en Diagnóstico por Imágenes', 'MN: 165.242 - MP: 239.651'];
-    defs.forEach((x, i) => { const n = cfg.profesional[i] != null ? cfg.profesional[i] : ''; if (n !== x) { ft = ft.replace(esc(x), esc(n)); ftCambio = true; } });
     if (ftCambio) zip.file('word/footer1.xml', ft);
     }
     const HB = { b: 1, i: 1, sz: 24 };

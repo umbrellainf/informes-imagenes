@@ -47,11 +47,11 @@ a.centro:active,a.centro:hover{background:#0d2644}
 .imgcaja img{display:block;width:100%;height:100%}
 .imgbloque.logo .imgcaja{width:190.5px;aspect-ratio:142.87/52.13}
 .imgbloque.firma{flex-direction:column;align-items:center;gap:6px}
-.imgbloque.firma .imgcaja{width:90px;aspect-ratio:67.5/69.05;margin-bottom:-34px;z-index:0}
+.imgbloque.firma .imgcaja{width:min(100%,306px);aspect-ratio:232/84;margin:0}
 .imgcaja.vacia{outline:1.5px dashed #b6c4d3;outline-offset:-1.5px}
 .imgcaja.vacia::after{content:attr(data-vacio);position:absolute;inset:0;display:grid;place-items:center;font:italic 12px system-ui,sans-serif;color:#8696a8;text-align:center}
 .imgctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;font-family:system-ui,sans-serif;font-style:normal}
-.imgbloque.firma .imgctl{order:2;justify-content:center;margin-top:36px;position:relative;z-index:2}
+.imgbloque.firma .imgctl{order:2;justify-content:center;margin-top:0}
 .imgctl button{min-height:34px;padding:0 10px;border:1.5px solid var(--vino);background:#fff;color:var(--vino);border-radius:8px;font-size:13px;font-weight:650}
 .dato{display:flex;align-items:center;gap:8px;font-weight:700;font-style:italic;font-size:16px;margin:0}
 .dato .dl{white-space:nowrap}

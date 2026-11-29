@@ -17,12 +17,12 @@ La página inicial (`index.html`) pide una clave y recién después lleva a los 
 
 El **logo** viene precargado igual que el modelo y tiene **Cambiar**, **Quitar** y **Restaurar** (la imagen nueva se ajusta sola al mismo recuadro y, si se quita, la hoja no se mueve).
 
-### Sello profesional (no viene incluido en la web)
-Por privacidad el sello **no está en el repositorio**. Se carga **una sola vez en cada dispositivo** y queda guardado para todas las planillas:
-1. En la planilla, abajo, tocar **Bajar imagen en blanco** (tamaño exacto del recuadro: 540 x 552 px, 576 dpi = 0,94 x 0,96 in).
-2. Colocar el sello sobre esa imagen en cualquier editor (o en Word/Paint), guardarla como PNG o JPG.
-3. Tocar **Cargar sello** y elegir el archivo. Desde ese momento sale centrado al pie del PDF y del Word.
-4. **Cambiar** lo reemplaza y **Quitar** lo borra de ese dispositivo. En otro dispositivo (o si se borran los datos del navegador) hay que cargarlo de nuevo. Sin sello cargado, el informe sale sin sello.
+### Sello profesional (imagen completa; no viene incluido en la web)
+El **sello** es una imagen con la firma y los datos (nombre, especialidad y matrículas); no hay datos de la profesional escritos en la planilla. Por privacidad **no está en el repositorio**: se carga **una sola vez en cada dispositivo** y queda guardado para todas las planillas con sello (FEM).
+1. Guardar en el dispositivo el archivo `sello-modelo-Maria-Laura.png` (se entrega aparte; **no se sube a GitHub**).
+2. En la planilla de FEM, abajo, tocar **Cargar sello** y elegir ese archivo.
+3. **Cambiar** lo reemplaza y **Quitar** lo borra de ese dispositivo. **Bajar imagen en blanco** descarga una imagen con el tamaño exacto del recuadro (1392 x 504 px, 432 dpi = 232 x 84 pt) para armar otro sello. Cualquier otra imagen se ajusta sola al recuadro.
+4. En otro dispositivo (o si se borran los datos del navegador) hay que cargarlo de nuevo. Sin sello cargado, el informe sale sin sello. Los centros de solo texto nunca llevan sello.
 
 ## Publicarla en GitHub (gratis, con GitHub Pages)
 1. Crear una cuenta en https://github.com (usuario para Maria Laura).
@@ -42,6 +42,7 @@ Por privacidad el sello **no está en el repositorio**. Se carga **una sola vez 
 ## Estudios y cómo se completan
 Todos los centros ofrecen los mismos estudios, que se eligen arriba con botones ("ESTUDIOS DEL INFORME"): **Mamografía**, **Ecografía mamaria** y **Ecografía transvaginal**. Se pueden combinar en un mismo informe. En FEM, la mamografía y las ecografías salen en hojas separadas (con el encabezado repetido); las dos ecografías comparten hoja. En los centros de solo texto salen una a continuación de la otra.
 - **Mini botón (…):** donde el modelo tiene puntos suspensivos aparece un mini campo; se toca, se escribe el valor y la opción se tilda sola. Si se deja vacío, queda "…" en el texto para que no se pase.
+- **Categoría conjunta:** se elige una sola opción (BI-RADS 0 a 6).
 - **Mini selector:** donde el modelo tiene alternativas (AVF/RVF/posición intermedia, derecha/izquierda…) aparece un selector. Si no se elige, el texto sale con todas las alternativas separadas por "/".
 - **Editar textos:** todos los textos (opciones, títulos, subtítulos y etiquetas como "Conclusión:") se pueden modificar y se pueden agregar líneas propias. Marcas útiles al escribir: `...` valor a completar, `{a|b}` elegir una opción, `__texto__` al inicio para subrayar.
 

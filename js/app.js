@@ -27,9 +27,9 @@
 
   /* ---------- logo y sello: reemplazables / quitables, siempre en el mismo recuadro ---------- */
   const PXPT = 8, ALIN = { logo: 'izq-abajo', firma: 'centro' };
-  function boxear(src, wPt, hPt, alin) {
+  function boxear(src, wPt, hPt, alin, dens) {
     return new Promise((ok, no) => {
-      const c = document.createElement('canvas'); c.width = Math.round(wPt * PXPT); c.height = Math.round(hPt * PXPT);
+      const px = dens || PXPT, c = document.createElement('canvas'); c.width = Math.round(wPt * px); c.height = Math.round(hPt * px);
       if (!src) return ok(c.toDataURL('image/png'));
       const im = new Image();
       im.onload = () => {
@@ -53,7 +53,7 @@
     file.addEventListener('change', async () => {
       if (!file.files[0]) return;
       try {
-        const u = await boxear(await leer(file.files[0]), cfg[slot].wPt, cfg[slot].hPt, ALIN[slot]);
+        const u = await boxear(await leer(file.files[0]), cfg[slot].wPt, cfg[slot].hPt, ALIN[slot], slot === 'firma' ? 6 : 8);
         if (esSello) { SELLO = u; try { localStorage.setItem(SK, u); } catch (e) { aviso('No se pudo guardar el sello en este dispositivo'); } } else S[slot] = u;
         guardar(); render(); aviso('Listo: ' + rotulo + (esSello ? ' guardado en este dispositivo' : ' cambiado'));
       } catch (e) { aviso('No se pudo usar esa imagen'); }
@@ -101,7 +101,7 @@
   };
   const textoDe = it => it.custom ? it.t : (S.txt[it.id] != null ? S.txt[it.id] : it.t);
   const labDe = (sec, def) => S.lab[sec.id] != null ? S.lab[sec.id] : def;
-  const unica = sec => sec.tipo === 'estudio' || sec.tipo === 'unica';
+  const unica = sec => sec.tipo === 'estudio' || sec.tipo === 'unica' || sec.tipo === 'categoria';   // categoría conjunta: una sola opción
 
   /* Marcas dentro de un texto:  ...  o  …  = valor a completar ·  {a|b|c} = elegir una ·  __AXILAS__ al inicio = subrayado */
   const RX = /\{([^{}]+)\}|…+|\.{3,}/g;
@@ -254,7 +254,7 @@
     });
     if (!cfg.soloTexto) {
       const pie = el('div', 'firma'); pie.append(bloqueImagen('firma', 'sello'));
-      const tx = el('p'); tx.append(...cfg.profesional.flatMap((l, i) => i ? [document.createElement('br'), document.createTextNode(l)] : [document.createTextNode(l)])); pie.append(tx); hoja.append(pie);
+      hoja.append(pie);
     }
     refrescar();
   }

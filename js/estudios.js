@@ -28,8 +28,8 @@ ESTUDIOS.mamografia = {
   secciones: [
     { tipo: 'estudio', id: 'estudio', ayuda: '(elegir el estudio; en los títulos con … completar el valor)',
       opciones: [
-        { t: 'MAMOGRAFIA BILATERAL CON PROYECCIÓN AXILAR' },
-        { t: 'MAMOGRAFIA BILATERAL CON PROYECCIÓN AXILAR Y TÉCNICA DE EKLUND' },
+        { t: 'MAMOGRAFÍA BILATERAL CON PROYECCIÓN AXILAR' },
+        { t: 'MAMOGRAFÍA BILATERAL CON PROYECCIÓN AXILAR Y TÉCNICA DE EKLUND' },
         { t: 'MAMOGRAFÍA UNILATERAL DERECHA' },
         { t: 'MAMOGRAFÍA UNILATERAL IZQUIERDA' },
         { t: 'MAMOGRAFÍA COMPRESIVA FOCALIZADA DE …' },
@@ -38,21 +38,21 @@ ESTUDIOS.mamografia = {
     { tipo: 'unica', id: 'parenquima', ayuda: '(opciones para seleccionar)',
       opciones: [
         { t: 'Parénquima mamario con predominio adiposo (ACR – A).' },
-        { t: 'Parénquima mamario fibroglandular disperso (ACR - B).' },
+        { t: 'Parénquima mamario fibroglandular disperso (ACR – B).' },
         { t: 'Parénquima mamario heterogéneamente denso (ACR – C).' },
-        { t: 'Parénquima mamario extremadamente denso (ACR - D).' }
+        { t: 'Parénquima mamario extremadamente denso (ACR – D).' }
       ] },
     { tipo: 'multiple', id: 'hallazgos', ayuda: '(opciones para seleccionar, puede ser una o más de una)',
       opciones: [
         { t: 'No se advierten microcalcificaciones agrupadas.' },
         { t: 'No se advierten nódulos irregulares ni microcalcificaciones agrupadas.' },
-        { t: 'Opacidades nodulares bilaterales de márgenes circunscriptos que en el estudio ecográfico se correlacionan con quistes simples' },
-        { t: 'Ganglio intramamario en el CSE de {MD|MI}' },
+        { t: 'Opacidades nodulares bilaterales de márgenes circunscriptos que en el estudio ecográfico se correlacionan con quistes simples.' },
+        { t: 'Ganglio intramamario en el CSE de {MD|MI}.' },
         { t: 'Calcificaciones difusas bilaterales de aspecto radiológico benigno.' },
         { t: 'Proyecciones axilares libres.' }
       ] },
-    { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:', ayuda: '(dejar 2 ó 3 renglones para poder completar o escribir lo que sea necesario)' },
-    { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', ayuda: '(opciones para seleccionar, puede ser una o más de una)', opciones: BIRADS }
+    { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:', ayuda: '(dejar 2 o 3 renglones para poder completar o escribir lo que sea necesario)' },
+    { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', ayuda: '(seleccionar una sola opción)', opciones: BIRADS }
   ]
 };
 
@@ -67,7 +67,7 @@ const NODULOS_MAMA = [
 ESTUDIOS.ecoMamaria = {
   nombre: 'Ecografía mamaria', hoja: 'eco',
   secciones: [
-    { tipo: 'estudio', id: 'estudio', opciones: [{ t: 'ECOGRAFIA MAMARIA BILATERAL' }] },
+    { tipo: 'estudio', id: 'estudio', opciones: [{ t: 'ECOGRAFÍA MAMARIA BILATERAL' }] },
     { tipo: 'unica', id: 'parenquima', opciones: [
         { t: 'Parénquima mamario fibroglandular heterogéneo.' },
         { t: 'Parénquima mamario fibroglandular homogéneo.' },
@@ -78,7 +78,7 @@ ESTUDIOS.ecoMamaria = {
     { tipo: 'multiple', id: 'mi', compacta: true, opciones: NODULOS_MAMA },
     { tipo: 'subtitulo', id: 'subAX', t: 'AXILAS:' },
     { tipo: 'multiple', id: 'axilas', compacta: true, opciones: [
-        { t: 'Ganglios axilares bilaterales con relación cortico – hiliar conservada.' },
+        { t: 'Ganglios axilares bilaterales con relación cortico-hiliar conservada.' },
         { t: 'En la axila {derecha|izquierda} se advierten aisladas imágenes ganglionares de forma conservada, con engrosamiento difuso de la cortical, de aspecto inespecífico, a valorar dentro del contexto clínico, eventualmente con datos de laboratorio y control en tiempo prudencial.' } ] },
     { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:' },
     { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', opciones: BIRADS }
@@ -89,11 +89,11 @@ ESTUDIOS.ecoMamaria = {
 ESTUDIOS.ecoTransvaginal = {
   nombre: 'Ecografía transvaginal', hoja: 'eco',
   secciones: [
-    { tipo: 'estudio', id: 'estudio', opciones: [{ t: 'ECOGRAFIA TRANSVAGINAL' }, { t: 'ECOGRAFÍA GINECOLÓGICA TRANSABDOMINAL' }] },
+    { tipo: 'estudio', id: 'estudio', opciones: [{ t: 'ECOGRAFÍA TRANSVAGINAL' }, { t: 'ECOGRAFÍA GINECOLÓGICA TRANSABDOMINAL' }] },
     { tipo: 'unica', id: 'utero', compacta: true, opciones: [
         { t: 'Útero en {AVF|RVF|posición intermedia}, de forma y tamaño conservados, de ecoestructura {homogénea|heterogénea} difusa.' },
         { t: 'Útero en {AVF|RVF|posición intermedia}, de forma globulosa, tamaño aumentado y ecoestructura heterogénea difusa.' },
-        { t: 'Útero en {AVF|RVF|posición intermedia}, {arcuato|bicorne}, de tamaño conservado y ecoestructura {homogénea|heterogénea} difusa.' } ] },
+        { t: 'Útero en {AVF|RVF|posición intermedia}, {arcuato|bicorne}, de tamaño conservado y ecoestructura {homogénea|heterogénea difusa|heterogénea}.' } ] },
     { tipo: 'unica', id: 'histerectomia', compacta: true, opciones: [
         { t: 'Antecedente de histerectomía. Muñón cervical sin imágenes destacables.' },
         { t: 'Antecedente de histerectomía total. Cúpula vaginal sin imágenes destacables.' } ] },
