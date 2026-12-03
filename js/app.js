@@ -352,7 +352,16 @@
     $('#btnPdf').addEventListener('click', () => descargar('pdf'));
     $('#btnDocx').addEventListener('click', () => descargar('docx'));
     if (cfg.soloTexto) { const bc = $('#btnCopiar'); bc.hidden = false; bc.addEventListener('click', copiar); $('.descargas').classList.add('cuatro'); }
-    $('#btnNuevo').addEventListener('click', () => { if (confirm('¿Empezar un informe nuevo? Se borra lo cargado.')) { const lg = S.logo; S = nuevo(); S.logo = lg; S.mods = [cfg.modulos[0].id]; actualizarNombre(); render(); window.scrollTo(0, 0); } });
+    // LIMPIAR: deja la planilla en blanco para un paciente nuevo.
+    // Borra paciente, DNI, opciones tildadas, valores y textos cargados; la fecha vuelve a hoy.
+    // Se conservan: el logo, el nombre del centro (OTRO) y el sello (guardado aparte en el dispositivo).
+    const limpiar = () => {
+      if (!confirm('¿Limpiar la planilla para un paciente nuevo?\nSe borran los datos del paciente y las opciones elegidas. El logo y el sello quedan.')) return;
+      const lg = S.logo, ce = S.centro; S = nuevo(); S.logo = lg; S.centro = ce; S.mods = [cfg.modulos[0].id];
+      actualizarNombre(); render(); window.scrollTo(0, 0); aviso('Planilla limpia');
+    };
+    $('#btnNuevo').addEventListener('click', limpiar);
+    $('#btnLimpiar').addEventListener('click', limpiar);
     $('#btnEditar').addEventListener('click', e => { editando = !editando; e.currentTarget.setAttribute('aria-pressed', editando); e.currentTarget.textContent = editando ? '✔ Listo' : '✎ Editar textos'; render(); });
     window.__informe = { armarModelo, textoPlano };
   }
