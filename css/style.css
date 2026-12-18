@@ -134,3 +134,11 @@ body.editando .et,body.editando .etiqueta,body.editando .sec-rotulo{box-shadow:i
 
 /* tema propio de la planilla FEM (bordó del logo); el resto de la app es azul */
 body.tema-fem{--vino:#7a1636;--vino-osc:#5e1029;--fondo:#ece8e4;--suave:#6b625c;--linea:#d9d1ca;--rosa:#f6e6ec}
+
+/* opciones tildables dentro de una misma línea: [[a|b|c]] */
+.tics{display:inline-flex;flex-wrap:wrap;gap:4px;margin:0 3px;vertical-align:baseline}
+.tic{font:inherit;font-size:.92em;border:1.5px solid var(--vino);border-radius:8px;background:#fff;color:var(--vino);padding:1px 8px;min-height:28px;cursor:pointer}
+.tic::before{content:'☐ ';}
+.tic.on{background:var(--vino);color:#fff}
+.tic.on::before{content:'☑ ';}
+.version{margin-top:18px;font-size:11px;color:var(--suave);opacity:.75}
