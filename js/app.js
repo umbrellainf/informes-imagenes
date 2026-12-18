@@ -103,15 +103,15 @@
   const labDe = (sec, def) => S.lab[sec.id] != null ? S.lab[sec.id] : def;
   const unica = sec => sec.tipo === 'estudio' || sec.tipo === 'unica' || sec.tipo === 'categoria';   // categoría conjunta: una sola opción
 
-  /* Marcas dentro de un texto:  ...  o  …  = valor a completar ·  {a|b|c} = elegir una ·  __AXILAS__ al inicio = subrayado */
-  const RX = /\{([^{}]+)\}|…+|\.{3,}/g;
+  /* Marcas dentro de un texto:  ...  o  …  = valor a completar ·  {a|b|c} = elegir una (selector) ·  [[a|b|c]] = elegir una tildando en la misma línea ·  __AXILAS__ al inicio = subrayado */
+  const RX = /\[\[([^\[\]]+)\]\]|\{([^{}]+)\}|…+|\.{3,}/g;
   function partes(raw) {
     let u = '', s = String(raw);
     const m = s.match(/^__(.+?)__/); if (m) { u = m[1]; s = u + s.slice(m[0].length); }
     const segs = []; let ult = 0, n = 0, r; RX.lastIndex = 0;
     while ((r = RX.exec(s))) {
       if (r.index > ult) segs.push({ t: 'txt', s: s.slice(ult, r.index) });
-      segs.push(r[1] ? { t: 'sel', o: r[1].split('|').map(x => x.trim()), i: n++ } : { t: 'num', i: n++ });
+      segs.push(r[1] ? { t: 'tic', o: r[1].split('|').map(x => x.trim()), i: n++ } : r[2] ? { t: 'sel', o: r[2].split('|').map(x => x.trim()), i: n++ } : { t: 'num', i: n++ });
       ult = RX.lastIndex;
     }
     if (ult < s.length) segs.push({ t: 'txt', s: s.slice(ult) });
@@ -153,6 +153,14 @@
         inp.addEventListener('input', () => { guardarSlot(inp.value); ancho(); sel(); });
         inp.addEventListener('focus', sel); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
         t.append(inp);
+      } else if (g.t === 'tic') {
+        const w = el('span', 'tics');
+        g.o.forEach(x => {
+          const b = el('button', 'tic' + (val === x ? ' on' : ''), x); b.type = 'button'; b.setAttribute('aria-pressed', val === x);
+          b.addEventListener('click', e => { e.stopPropagation(); const nv = val === x ? '' : x; guardarSlot(nv); if (nv) sel(); render(); });
+          w.append(b);
+        });
+        t.append(w);
       } else {
         const s = el('select', 'slot slot-sel'); s.setAttribute('aria-label', 'Elegir una opción');
         const o0 = el('option', null, 'elegir'); o0.value = ''; s.append(o0);
@@ -182,7 +190,7 @@
       r.append(q);
     }
     r.addEventListener('click', e => {
-      if (e.target.closest('.quitar') || e.target.closest('.extra') || e.target.closest('.slot')) return;
+      if (e.target.closest('.quitar') || e.target.closest('.extra') || e.target.closest('.slot') || e.target.closest('.tics')) return;
       if (editando && e.target.closest('.txt')) return;
       alternar(sec, it);
     });

@@ -8,6 +8,7 @@
    MARCAS DENTRO DE UN TEXTO
      ...  o  …        valor a completar (aparece un mini botón en la planilla)
      {a|b|c}         elegir una de varias opciones (mini selector)
+     [[a|b|c]]       elegir una de varias opciones tildándola en la misma línea
      __Texto__ resto  el texto entre __ __ al inicio sale subrayado (queda disponible para casos puntuales)
 
    hoja: estudios con la misma "hoja" van juntos en la misma página (FEM);
@@ -49,6 +50,7 @@ ESTUDIOS.mamografia = {
         { t: 'Opacidades nodulares bilaterales de márgenes circunscriptos que en el estudio ecográfico se correlacionan con quistes simples.' },
         { t: 'Ganglio intramamario en el CSE de {MD|MI}.' },
         { t: 'Calcificaciones difusas bilaterales de aspecto radiológico benigno.' },
+        { t: 'Calcificaciones vasculares y difusas bilaterales de aspecto radiológico benigno.' },
         { t: 'Proyecciones axilares libres.' }
       ] },
     { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:', ayuda: '(dejar 2 o 3 renglones para poder completar o escribir lo que sea necesario)' },
@@ -72,6 +74,8 @@ ESTUDIOS.ecoMamaria = {
         { t: 'Parénquima mamario fibroglandular heterogéneo.' },
         { t: 'Parénquima mamario fibroglandular homogéneo.' },
         { t: 'Parénquima mamario con predominio adiposo.' } ] },
+    { tipo: 'multiple', id: 'implantes', compacta: true, opciones: [
+        { t: 'Implantes mamarios bilaterales de contornos regulares sin signos de RIC ni REC.' } ] },
     { tipo: 'subtitulo', id: 'subMD', t: 'MAMA DERECHA:' },
     { tipo: 'multiple', id: 'md', compacta: true, opciones: NODULOS_MAMA },
     { tipo: 'subtitulo', id: 'subMI', t: 'MAMA IZQUIERDA:' },
@@ -79,9 +83,14 @@ ESTUDIOS.ecoMamaria = {
     { tipo: 'subtitulo', id: 'subAX', t: 'AXILAS:' },
     { tipo: 'multiple', id: 'axilas', compacta: true, opciones: [
         { t: 'Ganglios axilares bilaterales con relación cortico-hiliar conservada.' },
-        { t: 'En la axila {derecha|izquierda} se advierten aisladas imágenes ganglionares de forma conservada, con engrosamiento difuso de la cortical, de aspecto inespecífico, a valorar dentro del contexto clínico, eventualmente con datos de laboratorio y control en tiempo prudencial.' } ] },
+        { t: '{En la axila derecha|En la axila izquierda|En ambas axilas} se advierten aisladas imágenes ganglionares de forma conservada, con engrosamiento difuso de la cortical, de aspecto inespecífico, a valorar dentro del contexto clínico, eventualmente con datos de laboratorio y control en tiempo prudencial.' } ] },
     { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:' },
-    { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', opciones: BIRADS }
+    { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', opciones: BIRADS },
+    { tipo: 'subtitulo', id: 'subRec', t: 'RECOMENDACIÓN:' },
+    { tipo: 'multiple', id: 'recomendacion', compacta: true, opciones: [
+        { t: 'Complementar con estudio mamográfico actualizado, según riesgo y grupo etario.' } ] },
+    { tipo: 'multiple', id: 'recControl', compacta: true, opciones: [
+        { t: 'Control semestral del o los nódulos ubicados en [[mama derecha|mama izquierda|ambas mamas]].' } ] }
   ]
 };
 
@@ -104,6 +113,8 @@ ESTUDIOS.ecoTransvaginal = {
     { tipo: 'unica', id: 'endometrio', compacta: true, opciones: [
         { t: 'Endometrio lineal, ecogénico y homogéneo que mide … mm de espesor a nivel fúndico.' },
         { t: 'Endometrio ecogénico y homogéneo, mide … mm de espesor a nivel fúndico.' } ] },
+    { tipo: 'multiple', id: 'diu', compacta: true, opciones: [
+        { t: 'Se advierte dispositivo intrauterino normoposicionado, ubicado a … mm del fondo endometrial y a … mm del OCE.' } ] },
     { tipo: 'multiple', id: 'foliculos', compacta: true, opciones: [
         { t: 'Se advierten aisladas imágenes foliculares bilaterales que no superan los … mm.' } ] },
     { tipo: 'unica', id: 'ovarioDer', compacta: true, opciones: [
