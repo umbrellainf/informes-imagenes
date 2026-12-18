@@ -54,7 +54,10 @@ ESTUDIOS.mamografia = {
         { t: 'Proyecciones axilares libres.' }
       ] },
     { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:', ayuda: '(dejar 2 o 3 renglones para poder completar o escribir lo que sea necesario)' },
-    { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', ayuda: '(seleccionar una sola opción)', opciones: BIRADS }
+    { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', ayuda: '(seleccionar una sola opción)', opciones: BIRADS },
+    { tipo: 'subtitulo', id: 'subRec', t: 'RECOMENDACIÓN:' },
+    { tipo: 'multiple', id: 'recomendacion', compacta: true, opciones: [
+        { t: 'Complementar con estudio ecográfico actualizado.' } ] }
   ]
 };
 
