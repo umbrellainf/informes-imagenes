@@ -88,9 +88,10 @@
   function prepararModulos() {
     cfg.modulos = cfg.estudios.map(mid => {
       const M = window.ESTUDIOS[mid];
-      return { id: mid, nombre: M.nombre, hoja: M.hoja || mid, secciones: M.secciones.map(s => Object.assign({}, s, { id: mid + '.' + s.id })) };
+      return { id: mid, nombre: M.nombre, hoja: M.hoja || mid, secciones: M.secciones.map(s => Object.assign({}, s, { id: mid + '.' + s.id }, s.de ? { de: mid + '.' + s.de } : {})) };
     });
   }
+  const cfgSecciones = () => cfg.modulos.reduce((a, M) => a.concat(M.secciones), []);
   const modulosActivos = () => cfg.modulos.filter(M => S.mods.indexOf(M.id) >= 0);
 
   /* ---------- items de cada sección (incluye líneas agregadas) ---------- */
@@ -125,7 +126,7 @@
 
   function alternar(sec, it) {
     if (S.sel[it.id]) delete S.sel[it.id];
-    else { if (unica(sec)) itemsDe(sec).forEach(o => delete S.sel[o.id]); S.sel[it.id] = true; }
+    else { if (unica(sec)) itemsDe(sec).forEach(o => delete S.sel[o.id]); S.sel[it.id] = true; if (sec.de) S.sel[sec.de] = true; }   // tildar una opción tilda su título (ej. RECOMENDACIÓN)
     refrescar(); guardar(); actualizarNombre();
   }
   function refrescar() {
@@ -203,6 +204,18 @@
   }
   function seccion(sec, hoja) {
     const bloque = el('section', 'sec sec-' + sec.tipo + (sec.compacta ? ' compacta' : ''));
+    if (sec.tipo === 'subtitulo' && sec.tildable) {   // título que se tilda (ej. RECOMENDACIÓN:); destildarlo destilda sus opciones
+      const r = el('div', 'op op-subtitulo'); r.dataset.id = sec.id;
+      const chk = el('button', 'chk'); chk.type = 'button'; chk.setAttribute('role', 'checkbox'); chk.setAttribute('aria-label', 'Tildar título');
+      r.append(chk, rotulo(sec, sec.t, 'sec-rotulo'));
+      r.addEventListener('click', e => {
+        if (editando && e.target.closest('.sec-rotulo')) return;
+        if (S.sel[sec.id]) { delete S.sel[sec.id]; cfgSecciones().filter(x => x.de === sec.id).forEach(x => itemsDe(x).forEach(o => delete S.sel[o.id])); }
+        else S.sel[sec.id] = true;
+        refrescar(); guardar();
+      });
+      bloque.append(r); hoja.append(bloque); return;
+    }
     if (sec.tipo === 'titulo' || sec.tipo === 'subtitulo') { bloque.append(rotulo(sec, sec.t, 'sec-rotulo')); hoja.append(bloque); return; }
     if (sec.ayuda) bloque.append(el('p', 'ayuda', sec.ayuda));
     if (sec.tipo === 'texto') {
@@ -275,6 +288,7 @@
     const blanco = () => { const u = r.bloques[r.bloques.length - 1]; if (r.bloques.length && u.t !== 'blank') r.bloques.push({ t: 'blank' }); };
     const emitir = b => { if (pend.length) { pend.forEach(p => { if (p.t === 'blank') blanco(); else r.bloques.push(p); }); pend = []; } r.bloques.push(b); };
     M.secciones.forEach(sec => {
+      if (sec.tipo === 'subtitulo' && sec.tildable) { pend = []; if (S.sel[sec.id]) { blanco(); emitir({ t: 'subtitulo', s: labDe(sec, sec.t) }); } return; }   // sale solo si está tildado
       if (sec.tipo === 'titulo' || sec.tipo === 'subtitulo') { pend = [{ t: 'blank' }, { t: sec.tipo, s: labDe(sec, sec.t) }]; return; }
       if (sec.tipo === 'texto' || sec.tipo === 'categoria') pend = [];   // conclusión y categoría no heredan títulos
       if (sec.tipo === 'texto') {

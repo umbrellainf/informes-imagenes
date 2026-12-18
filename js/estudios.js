@@ -14,6 +14,8 @@
    hoja: estudios con la misma "hoja" van juntos en la misma página (FEM);
          una "hoja" distinta empieza una página nueva con el encabezado repetido.
 
+   subtitulo con  tildable: true  se tilda (y solo sale si está tildado); las secciones con  de: '<id del subtítulo>'  dependen de él.
+
    TIPOS DE SECCIÓN: estudio, titulo, subtitulo, unica, multiple, texto, categoria
    (ver js/centros/_plantilla-nuevo-centro.js)
    ============================================================ */
@@ -55,8 +57,8 @@ ESTUDIOS.mamografia = {
       ] },
     { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:', ayuda: '(dejar 2 o 3 renglones para poder completar o escribir lo que sea necesario)' },
     { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', ayuda: '(seleccionar una sola opción)', opciones: BIRADS },
-    { tipo: 'subtitulo', id: 'subRec', t: 'RECOMENDACIÓN:' },
-    { tipo: 'multiple', id: 'recomendacion', compacta: true, opciones: [
+    { tipo: 'subtitulo', id: 'subRec', t: 'RECOMENDACIÓN:', tildable: true },
+    { tipo: 'multiple', id: 'recomendacion', de: 'subRec', compacta: true, opciones: [
         { t: 'Complementar con estudio ecográfico actualizado.' } ] }
   ]
 };
@@ -89,10 +91,10 @@ ESTUDIOS.ecoMamaria = {
         { t: '{En la axila derecha|En la axila izquierda|En ambas axilas} se advierten aisladas imágenes ganglionares de forma conservada, con engrosamiento difuso de la cortical, de aspecto inespecífico, a valorar dentro del contexto clínico, eventualmente con datos de laboratorio y control en tiempo prudencial.' } ] },
     { tipo: 'texto', id: 'conclusion', etiqueta: 'Conclusión:' },
     { tipo: 'categoria', id: 'birads', etiqueta: 'Categoría conjunta:', opciones: BIRADS },
-    { tipo: 'subtitulo', id: 'subRec', t: 'RECOMENDACIÓN:' },
-    { tipo: 'multiple', id: 'recomendacion', compacta: true, opciones: [
+    { tipo: 'subtitulo', id: 'subRec', t: 'RECOMENDACIÓN:', tildable: true },
+    { tipo: 'multiple', id: 'recomendacion', de: 'subRec', compacta: true, opciones: [
         { t: 'Complementar con estudio mamográfico actualizado, según riesgo y grupo etario.' } ] },
-    { tipo: 'multiple', id: 'recControl', compacta: true, opciones: [
+    { tipo: 'multiple', id: 'recControl', de: 'subRec', compacta: true, opciones: [
         { t: 'Control semestral del o los nódulos ubicados en [[mama derecha|mama izquierda|ambas mamas]].' } ] }
   ]
 };
