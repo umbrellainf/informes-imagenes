@@ -16,7 +16,10 @@
   <nav class="centros" id="centros" aria-label="Centros de imágenes"></nav>
   <p class="pie-home" id="msg" role="status"></p>
   <button type="button" class="salir" onclick="ACCESO.salir()">Salir</button>
+  <p class="version" id="version"></p>
 </main>
+<script src="js/version.js"></script>
+<script>document.getElementById('version').textContent = 'Versión ' + (window.APP_VERSION || '');</script>
 <script src="js/centros.js"></script>
 <script>
   const cont = document.getElementById('centros'), msg = document.getElementById('msg');
