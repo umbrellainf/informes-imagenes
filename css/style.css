@@ -142,3 +142,4 @@ body.tema-fem{--vino:#7a1636;--vino-osc:#5e1029;--fondo:#ece8e4;--suave:#6b625c;
 .tic.on{background:var(--vino);color:#fff}
 .tic.on::before{content:'☑ ';}
 .version{margin-top:18px;font-size:11px;color:var(--suave);opacity:.75}
+.op-subtitulo .sec-rotulo{font-weight:400}
